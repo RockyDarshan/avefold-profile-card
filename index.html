@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f2">
+  <meta name="description" content="Darshan Shetty — Software Engineer focused on full-stack and frontend development.">
+  <title>Darshan Shetty — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f4f2;
+      --card: #fff;
+      --ink: #20231f;
+      --muted: #777d75;
+      --line: #e9ebe6;
+      --soft: #f7f8f5;
+      --accent: #4d704d;
+      --accent-strong: #375a39;
+      --accent-wash: #edf3e9;
+      --shadow: 0 22px 70px rgba(34, 43, 31, .09), 0 2px 8px rgba(34, 43, 31, .04);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #151815;
+      --card: #202520;
+      --ink: #edf1eb;
+      --muted: #a1aaa0;
+      --line: #343c34;
+      --soft: #252c25;
+      --accent: #a8c69b;
+      --accent-strong: #c1d8b7;
+      --accent-wash: #2c382b;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .28), 0 2px 8px rgba(0, 0, 0, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --page: #151815; --card: #202520; --ink: #edf1eb; --muted: #a1aaa0;
+        --line: #343c34; --soft: #252c25; --accent: #a8c69b; --accent-strong: #c1d8b7;
+        --accent-wash: #2c382b; --shadow: 0 22px 70px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 48px 20px; display: grid; place-items: center;
+      background: var(--page); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+    button { color: inherit; font: inherit; }
+    .card { width: min(100%, 680px); overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    .brand-mark { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; background: var(--accent-wash); color: var(--accent-strong); font-size: 13px; letter-spacing: 0; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 600; transition: border-color .2s, color .2s, background .2s; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-wash); }
+    .theme-toggle:focus-visible, .tab:focus-visible, .copy-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
+    .main { padding: 36px 40px 34px; }
+    .intro { display: flex; align-items: center; gap: 20px; }
+    .avatar { flex: 0 0 76px; display: grid; width: 76px; height: 76px; place-items: center; border: 1px solid var(--line); border-radius: 22px; background: var(--accent-wash); color: var(--accent-strong); font-size: 25px; font-weight: 700; letter-spacing: -.06em; }
+    .eyebrow { margin: 0 0 7px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 36px); line-height: 1.12; letter-spacing: -.055em; }
+    .role { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .location { display: flex; align-items: center; gap: 7px; margin: 23px 0 0; color: var(--muted); font-size: 13px; }
+    .location svg { width: 15px; height: 15px; color: var(--accent); }
+    .section { margin-top: 30px; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
+    .section-note { color: var(--muted); font-size: 11px; font-weight: 500; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); font-size: 12px; font-weight: 550; }
+    .projects { padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: var(--soft); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .tab { min-height: 34px; padding: 0 11px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 600; transition: color .2s, background .2s; }
+    .tab:hover { color: var(--ink); background: var(--card); }
+    .tab[aria-selected="true"] { background: var(--card); color: var(--accent-strong); box-shadow: 0 1px 3px rgba(0, 0, 0, .07); }
+    .project-content { min-height: 97px; padding: 17px 2px 1px; animation: appear .2s ease; }
+    .project-content h3 { margin: 0 0 7px; font-size: 15px; letter-spacing: -.025em; }
+    .project-content p { max-width: 510px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .contact-label { margin: 0 0 5px; color: var(--muted); font-size: 11px; }
+    .email { margin: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 600; }
+    .copy-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; font-size: 12px; font-weight: 650; transition: transform .15s, background .2s; }
+    :root[data-theme="dark"] .copy-button { color: #1e281d; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .copy-button { color: #1e281d; } }
+    .copy-button:hover { transform: translateY(-1px); background: var(--accent-strong); }
+    .copy-button svg { width: 15px; height: 15px; }
+    .footer { display: flex; justify-content: space-between; gap: 10px; padding: 15px 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .toast { position: fixed; z-index: 2; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 9px; max-width: calc(100vw - 40px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: var(--shadow); font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast svg { width: 16px; height: 16px; color: var(--accent); }
+    @media (max-width: 520px) {
+      body { padding: 18px 12px; }
+      .card { border-radius: 18px; }
+      .topbar { padding: 16px 18px; }
+      .main { padding: 28px 20px 24px; }
+      .intro { align-items: flex-start; gap: 15px; }
+      .avatar { flex-basis: 60px; width: 60px; height: 60px; border-radius: 17px; font-size: 21px; }
+      .role { font-size: 13px; }
+      .section { margin-top: 25px; }
+      .projects { padding: 13px; }
+      .tabs { gap: 4px; }
+      .tab { padding: 0 8px; font-size: 10px; }
+      .project-content { min-height: 112px; }
+      .contact { align-items: flex-start; }
+      .copy-button { padding: 0 11px; }
+      .footer { padding: 14px 18px; }
+    }
+    @media (max-width: 380px) {
+      body { padding: 12px 8px; }
+      .main { padding: 24px 16px 20px; }
+      .topbar { padding-inline: 16px; }
+      .brand { font-size: 10px; }
+      .theme-toggle { min-height: 35px; padding-inline: 9px; font-size: 11px; }
+      .intro { gap: 12px; }
+      .avatar { flex-basis: 54px; width: 54px; height: 54px; }
+      .section-heading { align-items: flex-start; }
+      .section-note { text-align: right; }
+      .contact { flex-direction: column; gap: 13px; }
+      .copy-button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">DS</span><span>Personal profile</span></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+        <span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <div class="main">
+      <section class="intro" aria-label="Introduction">
+        <div class="avatar" aria-hidden="true">DS</div>
+        <div>
+          <p class="eyebrow">Hello, I’m</p>
+          <h1 id="profile-name">Darshan Shetty</h1>
+          <p class="role">Software Engineer <span aria-hidden="true">|</span> Full-Stack &amp; Frontend</p>
+        </div>
+      </section>
+      <p class="location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Bengaluru, India
+      </p>
+
+      <section class="section" aria-labelledby="skills-heading">
+        <h2 class="section-heading" id="skills-heading"><span>Core skills</span><span class="section-note">What I work with</span></h2>
+        <div class="skills">
+          <span class="skill">React.js &amp; Next.js</span>
+          <span class="skill">TypeScript &amp; Node.js</span>
+          <span class="skill">REST APIs &amp; Security</span>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="projects-heading">
+        <h2 class="section-heading" id="projects-heading"><span>Selected projects</span><span class="section-note">Explore a project</span></h2>
+        <div class="projects">
+          <div class="tabs" role="tablist" aria-label="Projects">
+            <button class="tab" id="tab-employee" type="button" role="tab" aria-selected="true" aria-controls="project-panel" tabindex="0" data-project="employee">Employee RBAC</button>
+            <button class="tab" id="tab-hospital" type="button" role="tab" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="hospital">Hospital API</button>
+            <button class="tab" id="tab-cinematix" type="button" role="tab" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="cinematix">Cinematix</button>
+          </div>
+          <div class="project-content" id="project-panel" role="tabpanel" aria-labelledby="tab-employee" tabindex="0" aria-live="polite">
+            <h3 id="project-title">Employee Management RBAC</h3>
+            <p id="project-description">An employee management platform with role-based access control, designed to keep team workflows and permissions organized.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" aria-label="Contact">
+        <div><p class="contact-label">Have a project in mind?</p><p class="email">darshanshettyhavral@gmail.com</p></div>
+        <button class="copy-button" id="copy-email" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+          Copy Email
+        </button>
+      </section>
+    </div>
+    <footer class="footer"><span>Built with curiosity.</span><span>Bengaluru · India</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+    <span id="toast-message">Email copied to clipboard</span>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+      const storedTheme = (() => { try { return localStorage.getItem('darshan-theme'); } catch { return null; } })();
+
+      function applyTheme(theme, persist) {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+        themeIcon.textContent = dark ? '☀' : '☾';
+        themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#151815' : '#f4f4f2';
+        if (persist) { try { localStorage.setItem('darshan-theme', theme); } catch { /* Storage may be unavailable in private browsing. */ } }
+      }
+
+      applyTheme(storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : (systemDark.matches ? 'dark' : 'light'), false);
+      themeToggle.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+      systemDark.addEventListener?.('change', event => {
+        if (!localStorage.getItem('darshan-theme')) applyTheme(event.matches ? 'dark' : 'light', false);
+      });
+
+      const projects = {
+        employee: { title: 'Employee Management RBAC', description: 'An employee management platform with role-based access control, designed to keep team workflows and permissions organized.' },
+        hospital: { title: 'Hospital Management API', description: 'A REST API for hospital operations, with structured endpoints and security-conscious access to management workflows.' },
+        cinematix: { title: 'Cinematix', description: 'A cinema discovery experience for exploring movies and showtime information through a clean, responsive interface.' }
+      };
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panel = document.getElementById('project-panel');
+      function selectProject(tab, focus = false) {
+        tabs.forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
+        const project = projects[tab.dataset.project];
+        document.getElementById('project-title').textContent = project.title;
+        document.getElementById('project-description').textContent = project.description;
+        panel.setAttribute('aria-labelledby', tab.id);
+        if (focus) tab.focus();
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectProject(tab));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          selectProject(tabs[next], true);
+        });
+      });
+
+      const email = 'darshanshettyhavral@gmail.com';
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      async function copyEmail() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
+          else {
+            const field = document.createElement('textarea');
+            field.value = email; field.setAttribute('readonly', '');
+            field.style.position = 'fixed'; field.style.opacity = '0';
+            document.body.appendChild(field); field.select();
+            const copied = document.execCommand('copy'); field.remove();
+            if (!copied) throw new Error('Clipboard copy failed');
+          }
+          document.getElementById('toast-message').textContent = 'Email copied to clipboard';
+        } catch {
+          document.getElementById('toast-message').textContent = email;
+        }
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+      document.getElementById('copy-email').addEventListener('click', copyEmail);
+    })();
+  </script>
+</body>
+</html>

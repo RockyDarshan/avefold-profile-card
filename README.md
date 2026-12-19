@@ -20,6 +20,6 @@ A clean, responsive, zero-dependency personal profile card built in a single `in
 ## How to Run Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com](https://github.com/RockyDarshan/avefold-profile-card.git
    ```
 2. Open `index.html` directly in any modern web browser.

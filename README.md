@@ -3,7 +3,7 @@
 A clean, responsive, zero-dependency personal profile card built in a single `index.html` file using **OpenAI Codex**, HTML5, CSS3, and vanilla JavaScript.
 
 ## Live Demo
-- **Deployed URL:** [Add your Vercel link here]
+- **Deployed URL:** https://avefold-profile-card-sigma.vercel.app/
 
 ## Features
 - **Persistent Light / Dark Mode:** Automatically detects the user's OS color scheme (`prefers-color-scheme`) on initial load and saves manual toggles in `localStorage`.

@@ -12,7 +12,7 @@
       --page: #f4f4f2;
       --card: #fff;
       --ink: #20231f;
-      --muted: #777d75;
+      --muted: #666c64;
       --line: #e9ebe6;
       --soft: #f7f8f5;
       --accent: #4d704d;
@@ -32,14 +32,6 @@
       --accent-strong: #c1d8b7;
       --accent-wash: #2c382b;
       --shadow: 0 22px 70px rgba(0, 0, 0, .28), 0 2px 8px rgba(0, 0, 0, .14);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --page: #151815; --card: #202520; --ink: #edf1eb; --muted: #a1aaa0;
-        --line: #343c34; --soft: #252c25; --accent: #a8c69b; --accent-strong: #c1d8b7;
-        --accent-wash: #2c382b; --shadow: 0 22px 70px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.14);
-      }
     }
     * { box-sizing: border-box; }
     body {
@@ -82,7 +74,6 @@
     .email { margin: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 600; }
     .copy-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; font-size: 12px; font-weight: 650; transition: transform .15s, background .2s; }
     :root[data-theme="dark"] .copy-button { color: #1e281d; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .copy-button { color: #1e281d; } }
     .copy-button:hover { transform: translateY(-1px); background: var(--accent-strong); }
     .copy-button svg { width: 15px; height: 15px; }
     .footer { display: flex; justify-content: space-between; gap: 10px; padding: 15px 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }

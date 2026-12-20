@@ -189,7 +189,8 @@
       const themeLabel = document.getElementById('theme-label');
       const themeIcon = document.getElementById('theme-icon');
       const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-      const storedTheme = (() => { try { return localStorage.getItem('darshan-theme'); } catch { return null; } })();
+      function getStoredTheme() { try { return localStorage.getItem('darshan-theme'); } catch { return null; } }
+      const storedTheme = getStoredTheme();
 
       function applyTheme(theme, persist) {
         root.dataset.theme = theme;
@@ -204,7 +205,7 @@
       applyTheme(storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : (systemDark.matches ? 'dark' : 'light'), false);
       themeToggle.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
       systemDark.addEventListener?.('change', event => {
-        if (!localStorage.getItem('darshan-theme')) applyTheme(event.matches ? 'dark' : 'light', false);
+        if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light', false);
       });
 
       const projects = {

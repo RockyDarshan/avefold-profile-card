@@ -121,6 +121,13 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
+  <script>
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem('darshan-theme'); } catch {}
+      document.documentElement.dataset.theme = theme === 'light' || theme === 'dark' ? theme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
   <main class="card" aria-labelledby="profile-name">

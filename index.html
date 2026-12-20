@@ -162,8 +162,8 @@
             <button class="tab" id="tab-cinematix" type="button" role="tab" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="cinematix">Cinematix</button>
           </div>
           <div class="project-content" id="project-panel" role="tabpanel" aria-labelledby="tab-employee" tabindex="0" aria-live="polite">
-            <h3 id="project-title">Employee Management RBAC</h3>
-            <p id="project-description">An employee management platform with role-based access control, designed to keep team workflows and permissions organized.</p>
+            <h3 id="project-title"></h3>
+            <p id="project-description"></p>
           </div>
         </div>
       </section>
@@ -222,6 +222,7 @@
         panel.setAttribute('aria-labelledby', tab.id);
         if (focus) tab.focus();
       }
+      selectProject(tabs[0]);
       tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => selectProject(tab));
         tab.addEventListener('keydown', event => {
